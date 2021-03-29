@@ -1,2 +1,2 @@
 # Migration
-* Migration to version 12.0
+* [[Migration to version 12.0]]
