@@ -41,7 +41,7 @@ Based on https://github.com/OCA/maintainer-tools/wiki/Migration-to-version-12.0
   ```bash
   $ git clone https://github.com/nuobit/$REPO -b 12.0
   $ git checkout -b 12.0-mig-$MODULE origin/12.0
-  $ git format-patch --keep-subject --stdout origin/12.0..origin/13.0 -- $MODULE | git am -3 --keep
+  $ git format-patch --keep-subject --stdout origin/12.0..origin/11.0 -- $MODULE | git am -3 --keep
   $ pre-commit run -a  # to run black, isort and prettier (ignore pylint errors at this stage)
   $ git add -A
   $ git commit -m "[IMP] $MODULE: black, isort, prettier"  --no-verify  # it is important to do all formatting in one commit the first time
@@ -66,7 +66,7 @@ If that's your case, you can add `--ignore-whitespace` at the end of the `git am
 
 ```bash
 git am --abort
-git format-patch --keep-subject --stdout origin/12.0..origin/13.0 -- <module path> | git am -3 --keep --ignore-whitespace
+git format-patch --keep-subject --stdout origin/12.0..origin/11.0 -- <module path> | git am -3 --keep --ignore-whitespace
 # resolve conflicts (for example git rm <file>)
 git add --all
 git am --continue
