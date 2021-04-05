@@ -31,7 +31,6 @@ Based on https://github.com/OCA/maintainer-tools/wiki/Migration-to-version-12.0
 
 ## Technical method to migrate a module from "11.0" to "12.0" branch
 
-* `$REPO`: the repository hosting the module
 * `$MODULE`: the name of the module you want to migrate
 * `$USER_ORG`: your GitHub login or organization name
 
@@ -39,7 +38,7 @@ Based on https://github.com/OCA/maintainer-tools/wiki/Migration-to-version-12.0
 
 * On a shell command:
   ```bash
-  $ git clone https://github.com/nuobit/$REPO -b 12.0
+  $ git clone https://github.com/nuobit/odoo-addons -b 12.0
   $ git checkout -b 12.0-mig-$MODULE origin/12.0
   $ git format-patch --keep-subject --stdout origin/12.0..origin/11.0 -- $MODULE | git am -3 --keep
   $ pre-commit run -a  # to run black, isort and prettier (ignore pylint errors at this stage)
@@ -51,9 +50,9 @@ Based on https://github.com/OCA/maintainer-tools/wiki/Migration-to-version-12.0
   ```bash
   $ git add --all
   $ git commit -m "[MIG] $MODULE: Migration to 12.0"
-  $ git remote add $USER_ORG git@github.com:$USER_ORG/$REPO.git # This mode requires an SSH key in the GitHub account
+  $ git remote add $USER_ORG git@github.com:$USER_ORG/odoo-addons.git # This mode requires an SSH key in the GitHub account
   $ ... or ....
-  $ git remote add $USER_ORG https://github.com/$USER_ORG/$REPO.git # This will required to enter user/password each time
+  $ git remote add $USER_ORG https://github.com/$USER_ORG/odoo-addons.git # This will required to enter user/password each time
   $ git push $USER_ORG 12.0-mig-$MODULE --set-upstream
   ```
 * Follow the link on the command line or check in https://docs.github.com/en/free-pro-team@latest/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request-from-a-fork how to create the pull request.
