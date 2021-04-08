@@ -36,6 +36,8 @@ Based on https://github.com/OCA/maintainer-tools/wiki/Migration-to-version-12.0
 
 **Full process**
 
+* Fork the ```https://github.com/nuobit/odoo-addons``` repo from your GitHub account ```https://github.com/$USER_ORG```
+
 * On a shell command:
   ```bash
   $ git clone https://github.com/$USER_ORG/odoo-addons -b 12.0
