@@ -38,7 +38,7 @@ Based on https://github.com/OCA/maintainer-tools/wiki/Migration-to-version-12.0
 
 * On a shell command:
   ```bash
-  $ git clone https://github.com/nuobit/odoo-addons -b 12.0
+  $ git clone https://github.com/$USER_ORG/odoo-addons -b 12.0
   $ git checkout -b 12.0-mig-$MODULE origin/12.0
   $ git format-patch --keep-subject --stdout origin/12.0..origin/11.0 -- $MODULE | git am -3 --keep
   $ pre-commit run -a  # to run black, isort and prettier (ignore pylint errors at this stage)
