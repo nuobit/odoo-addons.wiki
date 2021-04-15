@@ -50,7 +50,7 @@ Based on https://github.com/OCA/maintainer-tools/wiki/Migration-to-version-12.0
 * Adapt the module to the 12.0 version following tasks to do.
 * On a shell command, type this for uploading the content to GitHub:
   ```bash
-  $ pre-commit run -a  # here it should not return any errors, every message should be green
+  $ pre-commit run -a  # every message should be green (no errors allowed at this stage)
   $ git add --all
   $ git commit -m "[MIG] $MODULE: Migration to 12.0"
   $ git push origin 12.0-mig-$MODULE --set-upstream
