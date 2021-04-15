@@ -50,12 +50,10 @@ Based on https://github.com/OCA/maintainer-tools/wiki/Migration-to-version-12.0
 * Adapt the module to the 12.0 version following tasks to do.
 * On a shell command, type this for uploading the content to GitHub:
   ```bash
+  $ pre-commit run -a  # here it should not return any errors, every message should be green
   $ git add --all
   $ git commit -m "[MIG] $MODULE: Migration to 12.0"
-  $ git remote add $USER_ORG git@github.com:$USER_ORG/odoo-addons.git # This mode requires an SSH key in the GitHub account
-  $ ... or ....
-  $ git remote add $USER_ORG https://github.com/$USER_ORG/odoo-addons.git # This will required to enter user/password each time
-  $ git push $USER_ORG 12.0-mig-$MODULE --set-upstream
+  $ git push origin 12.0-mig-$MODULE --set-upstream
   ```
 * Follow the link on the command line or check in https://docs.github.com/en/free-pro-team@latest/github/collaborating-with-issues-and-pull-requests/creating-a-pull-request-from-a-fork how to create the pull request.
 
